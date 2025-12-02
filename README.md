@@ -177,17 +177,143 @@ claude
 
 ## 🎨 **Examples**
 
-Explore example skills in `.claude/skills/`:
+Explore example skills in `.claude/skills/` - each demonstrates the skills-as-containers pattern with routing, workflows, and self-contained documentation.
 
-- **`observability/`** - Real-time agent monitoring dashboard with WebSocket streaming, live pulse charts, and event timelines
-- **`brightdata/`** - Four-tier progressive web scraping with automatic fallback (WebFetch → cURL → Playwright → Bright Data MCP)
-- **`fabric/`** - Integration with Fabric pattern system (242+ AI patterns)
-- **`research/`** - Multi-source research workflows
-- **`create-skill/`** - Templates for creating new skills
-- **`alex-hormozi-pitch/`** - Business pitch generation
-- **`ffuf/`** - Web fuzzing and security testing
+### Using Skills
 
-Each skill demonstrates the skills-as-containers pattern with routing, workflows, and self-contained documentation.
+Skills activate automatically through natural language:
+
+```bash
+# Start Claude Code
+claude
+
+# Use any skill through conversation
+> "start observability"
+> "scrape https://example.com"
+> "use fabric to summarize this article"
+> "do research on quantum computing"
+```
+
+### Example Skills
+
+#### **`observability/`** - Real-Time Agent Monitoring
+Real-time agent monitoring dashboard with WebSocket streaming, live pulse charts, and event timelines.
+
+**Installation:**
+```bash
+# Install dependencies
+cd ~/.claude/skills/observability/apps/server && bun install
+cd ~/.claude/skills/observability/apps/client && bun install
+```
+
+**Usage:**
+```bash
+# From Claude Code
+> "start observability"
+
+# Or manually
+~/.claude/skills/observability/manage.sh start
+# Dashboard: http://localhost:5172
+```
+
+---
+
+#### **`fabric/`** - AI Pattern Library (242+ Patterns)
+Integration with Fabric's pattern system for threat modeling, summarization, analysis, and more.
+
+**Installation:**
+```bash
+# Clone Fabric repository (if not already present)
+cd ~/.claude/skills/fabric
+git clone https://github.com/danielmiessler/fabric.git fabric-repo
+```
+
+**Usage:**
+```bash
+> "use fabric to create a threat model for our API"
+> "summarize this article with fabric"
+> "extract wisdom from this content"
+```
+
+---
+
+#### **`research/`** - Multi-Source Research Workflows
+Comprehensive research with parallel multi-agent execution and intelligent content retrieval.
+
+**Optional API Keys** (add to `~/.claude/.env`):
+```bash
+# For enhanced research capabilities
+PERPLEXITY_API_KEY=your_key_here  # Get from: https://perplexity.ai/settings/api
+GOOGLE_API_KEY=your_key_here       # Get from: https://aistudio.google.com/app/apikey
+```
+
+**Usage:**
+```bash
+> "do research on AI safety"
+> "use perplexity to research quantum computing"
+> "extract knowledge from this article"
+```
+
+---
+
+#### **`brightdata/`** - Progressive Web Scraping
+Four-tier progressive web scraping with automatic fallback (WebFetch → cURL → Playwright → Bright Data).
+
+**Optional:** For tier 4 advanced scraping, configure Bright Data MCP server in `~/.claude/settings.json`
+
+**Usage:**
+```bash
+> "scrape https://example.com"
+> "can't access this site https://difficult-site.com"
+> "use bright data to fetch this page"
+```
+
+---
+
+#### **`create-skill/`** - Skill Development Templates
+Templates and tools for creating new PAI skills following best practices.
+
+**Usage:**
+```bash
+> "create a new skill for managing my todos"
+> "help me build a skill"
+```
+
+---
+
+#### **`alex-hormozi-pitch/`** - Business Pitch Generation
+Create compelling offers and pitches using Alex Hormozi's methodology from $100M Offers.
+
+**Usage:**
+```bash
+> "create a pitch for my SaaS product"
+> "help me design an irresistible offer"
+```
+
+---
+
+#### **`ffuf/`** - Web Fuzzing & Security Testing
+Expert guidance for ffuf web fuzzing during penetration testing and security assessments.
+
+**Usage:**
+```bash
+> "help me fuzz this endpoint with ffuf"
+> "guide me through authenticated fuzzing"
+```
+
+---
+
+### Quick Setup Check
+
+After installing PAI, verify everything works:
+
+```bash
+# Run health check
+bun ${PAI_DIR}/hooks/self-test.ts
+
+# Or from Claude Code
+> "run the self-test"
+```
 
 ---
 
